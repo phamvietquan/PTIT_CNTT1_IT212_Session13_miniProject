@@ -1,356 +1,152 @@
-==============================================================
-  HISTORY_PROMPTS.TXT
-  Môn: IT211 - Phân tích & Thiết kế Hệ thống Thông tin
-  Chủ đề: Hệ thống Quản lý Chuỗi Phòng hát Karaoke
-          (Karaoke Booking & Point-of-Sale System)
-  Sinh viên thực hiện: Pham Viet Quan
-  Ngày: 02/07/2026
-==============================================================
-
-HƯỚNG DẪN ĐỌC FILE NÀY:
-  - File này ghi lại toàn bộ chuỗi câu lệnh (Prompts) mà tôi đã
-    sử dụng để điều hướng AI tạo ra bản SRS hoàn chỉnh.
-  - Các prompt được đánh số thứ tự và chia theo từng giai đoạn.
-  - Thể hiện kỹ năng Iterative Prompting: từng bước tinh chỉnh,
-    bổ sung, và làm sâu sắc thêm nội dung.
-==============================================================
-
-
-══════════════════════════════════════════════════════════════
-GIAI ĐOẠN 1: KHÁM PHÁ & XÁC ĐỊNH PHẠM VI HỆ THỐNG
-══════════════════════════════════════════════════════════════
-
-[PROMPT #01] - Xác định bối cảnh nghiệp vụ
----------------------------------------------------------------
-Tôi là một IT Consultant được thuê bởi công ty "KaraokeStar JSC"
-– một chuỗi phòng hát karaoke đang có 5 chi nhánh tại Hà Nội và
-đang có kế hoạch mở rộng lên 15 chi nhánh trong vòng 2 năm tới.
-Họ hiện đang quản lý bằng giấy tờ và phần mềm Excel rời rạc,
-gây ra nhiều vấn đề: thất thoát doanh thu, không theo dõi được
-tồn kho đồ uống, khó kiểm soát nhân viên tại các chi nhánh.
-
-Hãy đóng vai trò là một Senior System Analyst. Dựa trên bối cảnh
-trên, hãy xác định:
-1. Danh sách 5 vấn đề (Pain Points) cốt lõi mà hệ thống cần giải quyết.
-2. Danh sách ít nhất 4 Stakeholder (các bên liên quan) của hệ thống.
-3. Phạm vi (Scope) của hệ thống: liệt kê những gì IN SCOPE và OUT OF SCOPE.
-
-Trả lời dưới dạng danh sách có cấu trúc rõ ràng.
-
-
-[PROMPT #02] - Xác định Actors và phân quyền
----------------------------------------------------------------
-Dựa trên các Stakeholder vừa xác định, hãy phân tích kỹ hơn về
-các Actors (đối tượng người dùng) sẽ tương tác trực tiếp với hệ thống.
-
-Yêu cầu:
-- Liệt kê ít nhất 5 Actors khác nhau.
-- Với mỗi Actor, mô tả: (a) Vai trò/chức danh, (b) Trách nhiệm chính,
-  (c) Quyền hạn trong hệ thống (cao/trung bình/thấp).
-- Chú ý phân biệt rõ Actor nội bộ (internal) và ngoại bộ (external).
-
-Hãy trình bày dưới dạng bảng để dễ đọc.
-
-
-[PROMPT #03] - Xác định các Module cốt lõi
----------------------------------------------------------------
-Bây giờ hãy xác định kiến trúc phân hệ (Module) của hệ thống.
-Hệ thống phải có ít nhất 5 Module cốt lõi.
-
-Với mỗi Module:
-1. Tên Module và mục đích tổng quát.
-2. Danh sách 4-6 tính năng chính (features) bên trong Module đó.
-3. Module nào là quan trọng nhất (MVP - Minimum Viable Product)?
-
-Hãy sắp xếp theo thứ tự ưu tiên triển khai (Module nào làm trước).
-
-
-══════════════════════════════════════════════════════════════
-GIAI ĐOẠN 2: VIẾT TÀI LIỆU SRS - PHẦN MÔ TẢ TỔNG QUAN
-══════════════════════════════════════════════════════════════
-
-[PROMPT #04] - Viết phần mở đầu SRS chuẩn IEEE 830
----------------------------------------------------------------
-Hãy bắt đầu viết tài liệu SRS (Software Requirements Specification)
-theo chuẩn IEEE 830 cho hệ thống "KaraokeStar Management System".
-
-Chỉ viết PHẦN 1 - GIỚI THIỆU, bao gồm các mục:
-1.1 Mục đích tài liệu (Purpose)
-1.2 Phạm vi hệ thống (Scope)
-1.3 Định nghĩa và từ viết tắt (Definitions & Acronyms) – ít nhất 10 thuật ngữ
-1.4 Tài liệu tham khảo (References)
-1.5 Tổng quan tài liệu (Overview)
-
-Viết bằng tiếng Việt, chuyên nghiệp, không có câu mở đầu kiểu
-"Đây là tài liệu của bạn" hay "Tôi hy vọng điều này hữu ích".
-Chỉ xuất ra nội dung tài liệu thuần túy.
-
-
-[PROMPT #05] - Viết phần mô tả hệ thống tổng quan
----------------------------------------------------------------
-Tiếp tục viết PHẦN 2 - MÔ TẢ TỔNG QUAN HỆ THỐNG, bao gồm:
-2.1 Tầm nhìn sản phẩm (Product Perspective): mô tả hệ thống
-    như một sản phẩm phần mềm độc lập, tích hợp với các dịch vụ ngoài.
-2.2 Chức năng sản phẩm (Product Functions): tóm tắt các chức năng chính.
-2.3 Đặc điểm người dùng (User Characteristics): mô tả kỹ năng công nghệ
-    của từng loại người dùng.
-2.4 Ràng buộc hệ thống (Constraints): ít nhất 5 ràng buộc phi chức năng.
-2.5 Giả định và Phụ thuộc (Assumptions & Dependencies).
-
-Tiếp tục giữ nguyên phong cách viết chuyên nghiệp bằng tiếng Việt.
-
+================================================================
+LỊCH SỬ PROMPT - HỆ THỐNG QUẢN LÝ CHUỖI PHÒNG HÁT KARAOKE
+(Karaoke Booking & POS System)
+Môn: Web Service - IT211 | PTIT CNTT1
+Thời gian thực hiện: 02/07/2026
+================================================================
 
-══════════════════════════════════════════════════════════════
-GIAI ĐOẠN 3: THIẾT KẾ USE CASE VÀ USER STORIES
-══════════════════════════════════════════════════════════════
-
-[PROMPT #06] - Tạo Use Case cho Module Đặt phòng
----------------------------------------------------------------
-Hãy tập trung vào Module Đặt phòng & Check-in/Check-out.
-Liệt kê đầy đủ các Use Case cho module này với format:
-  UC-[Mã]: [Tên Use Case]
-  Actor chính: ...
-  Mô tả ngắn: ...
-  Điều kiện tiên quyết: ...
-  Luồng chính (Main Flow): đánh số từng bước
-  Luồng thay thế (Alternative Flow): xử lý ngoại lệ
-  Điều kiện kết thúc: ...
-
-Hãy viết ít nhất 4 Use Case cho module này.
+--- PHẦN 1: KHỞI TẠO & PHÂN TÍCH YÊU CẦU ---
 
+[Prompt 1]
+Tôi cần xây dựng một hệ thống quản lý chuỗi phòng hát Karaoke (Karaoke Booking & POS). Hệ thống bao gồm các chức năng: đặt phòng, quản lý phòng theo chi nhánh, thanh toán (POS), quản lý khách hàng, quản lý nhân viên, quản lý dịch vụ (đồ uống, thức ăn), báo cáo doanh thu. Hãy phân tích và liệt kê đầy đủ các Actor, Use Case chính của hệ thống này.
 
-[PROMPT #07] - Bổ sung Actor còn thiếu trong Use Case
----------------------------------------------------------------
-Xem lại các Use Case đã viết cho Module Đặt phòng. Tôi nhận thấy
-Actor "Nhân viên Lễ tân" và "Quản lý Chi nhánh" chưa được thể hiện
-đầy đủ. Hãy bổ sung thêm 2 Use Case:
-1. UC về việc Nhân viên Lễ tân xử lý trường hợp khách walk-in
-   (đến trực tiếp không đặt trước).
-2. UC về việc Quản lý Chi nhánh xem báo cáo tình trạng phòng theo ngày.
+[Prompt 2]
+Dựa trên hệ thống Karaoke Booking & POS vừa phân tích, hãy viết bản Đặc tả Yêu cầu Phần mềm (SRS - Software Requirements Specification) đầy đủ theo chuẩn IEEE 830, bao gồm: Giới thiệu, Mô tả tổng quan hệ thống, Yêu cầu chức năng, Yêu cầu phi chức năng, Ràng buộc hệ thống. Viết bằng tiếng Việt.
 
-Dùng đúng format UC đã định nghĩa ở trên.
+[Prompt 3]
+Hãy xác định và mô tả chi tiết các Stakeholder (bên liên quan) trong hệ thống quản lý chuỗi Karaoke này. Phân loại theo: Primary Stakeholders, Secondary Stakeholders, và Key Stakeholders.
 
+[Prompt 4]
+Với hệ thống Karaoke Booking & POS, hãy vẽ và mô tả Use Case Diagram tổng quan, liệt kê tất cả các use case cho từng actor: Khách hàng, Nhân viên thu ngân, Quản lý chi nhánh, Quản trị viên hệ thống (Admin).
 
-[PROMPT #08] - Viết User Stories cho Module POS
----------------------------------------------------------------
-Hãy viết User Stories cho Module Bán hàng & POS (Point of Sale).
-Format chuẩn: "Với tư cách là [Actor], tôi muốn [hành động] để [lợi ích]"
-
-Yêu cầu:
-- Ít nhất 8 User Stories.
-- Mỗi User Story phải có Acceptance Criteria (tiêu chí chấp nhận)
-  với ít nhất 3 điều kiện "Given/When/Then".
-- Bao gồm cả happy path và edge case (ví dụ: hết hàng, thanh toán thất bại).
+--- PHẦN 2: THIẾT KẾ KIẾN TRÚC HỆ THỐNG ---
 
+[Prompt 5]
+Đề xuất kiến trúc hệ thống cho ứng dụng Karaoke Booking & POS. Hệ thống cần hỗ trợ nhiều chi nhánh, có thể mở rộng (scalable), và tích hợp thanh toán online. Hãy đề xuất kiến trúc Microservices hoặc Monolithic phù hợp và giải thích lý do chọn.
 
-[PROMPT #09] - Viết User Stories cho Module Quản lý Phòng & Thiết bị
----------------------------------------------------------------
-Tiếp tục viết User Stories cho Module Quản lý Phòng & Thiết bị.
-Lần này hãy tập trung vào:
-- Việc thêm/sửa/xóa thông tin phòng.
-- Theo dõi trạng thái phòng (trống / đang dùng / bảo trì / đặt trước).
-- Ghi nhận sự cố thiết bị và yêu cầu bảo trì.
+[Prompt 6]
+Thiết kế Technology Stack cho hệ thống Karaoke Booking & POS với các thành phần: Frontend (web + mobile app), Backend (REST API), Database, Payment Gateway, Authentication, Deployment. Giải thích lý do chọn từng công nghệ.
 
-Viết ít nhất 6 User Stories với Acceptance Criteria đầy đủ.
+[Prompt 7]
+Vẽ sơ đồ kiến trúc hệ thống (System Architecture Diagram) cho hệ thống Karaoke Booking & POS bao gồm: Client Layer, API Gateway, Service Layer, Data Layer, External Services. Mô tả luồng dữ liệu giữa các thành phần.
 
+[Prompt 8]
+Thiết kế mô hình triển khai (Deployment Architecture) cho hệ thống sử dụng Cloud (AWS/Azure/GCP). Bao gồm: Load Balancer, Application Server, Database Server, Cache Server (Redis), CDN.
 
-══════════════════════════════════════════════════════════════
-GIAI ĐOẠN 4: THIẾT KẾ CƠ SỞ DỮ LIỆU (ERD)
-══════════════════════════════════════════════════════════════
+--- PHẦN 3: THIẾT KẾ CƠ SỞ DỮ LIỆU ---
 
-[PROMPT #10] - Thiết kế ERD sơ bộ
----------------------------------------------------------------
-Hãy thiết kế sơ đồ ERD (Entity Relationship Diagram) cho hệ thống.
-Liệt kê tất cả các Entity (Bảng) cần có, với:
-- Tên bảng (bằng tiếng Anh, snake_case).
-- Khóa chính (Primary Key).
-- Các trường quan trọng (ít nhất 5 trường cho mỗi bảng).
-- Kiểu dữ liệu của từng trường.
+[Prompt 9]
+Thiết kế cơ sở dữ liệu (Database Schema) cho hệ thống Karaoke Booking & POS. Liệt kê đầy đủ tất cả các bảng (tables), thuộc tính (attributes), kiểu dữ liệu, khóa chính (PK), khóa ngoại (FK), và mối quan hệ giữa các bảng.
 
-Hệ thống phải có ít nhất 10 bảng dữ liệu. Liệt kê dạng danh sách
-trước khi vẽ sơ đồ.
+[Prompt 10]
+Vẽ sơ đồ ER Diagram (Entity-Relationship Diagram) cho hệ thống Karaoke. Các entity chính cần có: Chi_nhanh, Phong_hat, Dat_phong, Khach_hang, Hoa_don, Chi_tiet_hoa_don, Dich_vu, Nhan_vien, Ca_lam_viec, Khuyen_mai.
 
+[Prompt 11]
+Viết câu lệnh SQL DDL (CREATE TABLE) cho tất cả các bảng trong hệ thống Karaoke Booking & POS đã thiết kế. Bao gồm các ràng buộc: PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK, DEFAULT.
 
-[PROMPT #11] - Bổ sung trường trạng thái và timestamp vào các bảng
----------------------------------------------------------------
-Xem lại thiết kế bảng dữ liệu. Tôi nhận thấy một số bảng còn thiếu:
-1. Trường "status" (trạng thái) để theo dõi vòng đời của record.
-2. Trường "created_at" và "updated_at" cho mục đích audit log.
-3. Bảng "booking" chưa có trường "deposit_amount" (tiền cọc)
-   và "cancellation_reason" (lý do hủy).
-4. Bảng "room" chưa có trường "max_capacity" (sức chứa tối đa)
-   và "hourly_rate" (giá theo giờ).
-
-Hãy cập nhật lại toàn bộ thiết kế bảng với các bổ sung trên.
+[Prompt 12]
+Thiết kế chiến lược index (Database Indexing Strategy) cho hệ thống để tối ưu hiệu năng truy vấn. Xác định các trường cần đánh index và giải thích lý do.
 
+--- PHẦN 4: THIẾT KẾ API ---
 
-[PROMPT #12] - Vẽ sơ đồ ERD bằng Mermaid
----------------------------------------------------------------
-Bây giờ hãy vẽ sơ đồ ERD hoàn chỉnh bằng cú pháp Mermaid (erDiagram).
-Thể hiện đầy đủ:
-- Tất cả các bảng đã thiết kế ở bước trên.
-- Các mối quan hệ: 1-1, 1-N, N-N (với bảng trung gian).
-- Tên của mỗi mối quan hệ (relationship label).
-- Ký hiệu cardinality đúng chuẩn Mermaid (||--o{, }o--||, v.v.).
+[Prompt 13]
+Thiết kế RESTful API cho module Quản lý Phòng hát (Room Management). Bao gồm đầy đủ: HTTP Method, Endpoint URL, Request Body, Response Body, Status Codes, Authentication required. Theo chuẩn REST và OpenAPI 3.0.
 
-Chỉ xuất ra code Mermaid, không giải thích thêm.
+[Prompt 14]
+Thiết kế RESTful API cho module Đặt Phòng (Booking Management). Bao gồm các chức năng: kiểm tra phòng trống, tạo đặt phòng, cập nhật đặt phòng, hủy đặt phòng, xem lịch đặt phòng theo ngày/tuần.
 
+[Prompt 15]
+Thiết kế RESTful API cho module POS (Point of Sale) - Thanh toán. Bao gồm: tạo hóa đơn, thêm dịch vụ vào hóa đơn, áp dụng khuyến mãi, thanh toán (tiền mặt/thẻ/ví điện tử), in hóa đơn.
 
-[PROMPT #13] - Kiểm tra và sửa lỗi ERD
----------------------------------------------------------------
-Xem lại ERD vừa tạo. Hãy kiểm tra:
-1. Có bảng trung gian nào cho quan hệ N-N chưa?
-   (ví dụ: một booking có thể gọi nhiều items từ menu).
-2. Mối quan hệ giữa "invoice" và "booking" đã đúng chưa?
-3. Bảng "staff" và "branch" đã có mối quan hệ FK chưa?
-
-Nếu có sai sót, hãy chỉnh sửa và xuất lại code Mermaid hoàn chỉnh.
-
-
-══════════════════════════════════════════════════════════════
-GIAI ĐOẠN 5: THIẾT KẾ USE CASE DIAGRAM (MERMAID)
-══════════════════════════════════════════════════════════════
+[Prompt 16]
+Thiết kế RESTful API cho module Quản lý Khách hàng (Customer Management). Bao gồm: đăng ký tài khoản, đăng nhập, xem lịch sử đặt phòng, chương trình thành viên (loyalty points), quản lý thông tin cá nhân.
 
-[PROMPT #14] - Vẽ Use Case Diagram tổng quan bằng Mermaid
----------------------------------------------------------------
-Hãy vẽ sơ đồ Use Case tổng quan (Overview Use Case Diagram) cho
-toàn bộ hệ thống bằng cú pháp Mermaid flowchart.
+[Prompt 17]
+Thiết kế RESTful API cho module Báo cáo & Thống kê (Reports & Analytics). Bao gồm: báo cáo doanh thu theo ngày/tháng/năm, báo cáo phòng sử dụng nhiều nhất, báo cáo dịch vụ bán chạy, báo cáo theo chi nhánh.
 
-Yêu cầu:
-- Thể hiện tất cả 5 Actor.
-- Mỗi Actor phải có ít nhất 4 Use Case kết nối.
-- Phân nhóm Use Case theo Module bằng subgraph.
-- Thể hiện mối quan hệ <<include>> và <<extend>> nếu có.
-
-Chỉ xuất ra code Mermaid chuẩn, không kèm giải thích.
-
-
-[PROMPT #15] - Sửa lỗi layout và bổ sung quan hệ còn thiếu
----------------------------------------------------------------
-Sơ đồ Use Case vừa tạo còn thiếu một số điểm:
-1. Actor "Khách hàng" chưa có Use Case "Xem lịch sử đặt phòng".
-2. Actor "Quản trị hệ thống" chưa được kết nối với module
-   "Quản lý người dùng và phân quyền".
-3. Hãy thêm mối quan hệ <<extend>> giữa "Thanh toán" và
-   "Xuất hóa đơn điện tử".
-
-Chỉnh sửa và xuất lại code Mermaid hoàn chỉnh.
-
-
-══════════════════════════════════════════════════════════════
-GIAI ĐOẠN 6: THIẾT KẾ KIẾN TRÚC HỆ THỐNG
-══════════════════════════════════════════════════════════════
+[Prompt 18]
+Thiết kế cơ chế Authentication và Authorization cho hệ thống. Sử dụng JWT Token, phân quyền theo Role (ADMIN, MANAGER, STAFF, CUSTOMER). Mô tả flow đăng nhập, refresh token, và bảo mật API.
 
-[PROMPT #16] - Thiết kế kiến trúc tổng thể hệ thống
----------------------------------------------------------------
-Hãy đề xuất kiến trúc phần mềm (Software Architecture) phù hợp
-cho hệ thống KaraokeStar với quy mô 15 chi nhánh.
-
-Yêu cầu mô tả:
-1. Kiểu kiến trúc (Monolithic / Microservices / Modular Monolith) và lý do chọn.
-2. Technology Stack đề xuất (Frontend, Backend, Database, Cache, Queue).
-3. Sơ đồ kiến trúc tổng thể bằng Mermaid (C4 Context Level hoặc flowchart).
-4. Cách các chi nhánh kết nối với hệ thống trung tâm (cloud-based vs on-premise).
-
-
-[PROMPT #17] - Bổ sung lớp bảo mật và tích hợp thanh toán
----------------------------------------------------------------
-Kiến trúc hiện tại chưa thể hiện rõ:
-1. Lớp bảo mật (Security Layer): JWT Authentication, Role-Based Access Control.
-2. Tích hợp cổng thanh toán (Payment Gateway): VNPay, MoMo, ZaloPay.
-3. Tích hợp hệ thống SMS/Email notification.
-
-Hãy cập nhật sơ đồ kiến trúc để bổ sung các thành phần trên.
-Xuất lại code Mermaid đầy đủ.
-
-
-══════════════════════════════════════════════════════════════
-GIAI ĐOẠN 7: YÊU CẦU PHI CHỨC NĂNG VÀ KẾ HOẠCH TRIỂN KHAI
-══════════════════════════════════════════════════════════════
-
-[PROMPT #18] - Viết yêu cầu phi chức năng (NFR)
----------------------------------------------------------------
-Hãy viết PHẦN 4 - YÊU CẦU PHI CHỨC NĂNG cho tài liệu SRS.
-
-Bao gồm các nhóm yêu cầu sau, mỗi nhóm ít nhất 3 yêu cầu cụ thể
-(có thể đo lường được, measurable):
-- Performance (Hiệu năng)
-- Reliability (Độ tin cậy)
-- Security (Bảo mật)
-- Scalability (Khả năng mở rộng)
-- Usability (Tính khả dụng)
-- Maintainability (Khả năng bảo trì)
-
-Format: [NFR-XX] Tên yêu cầu: Mô tả + Chỉ số đo lường.
-
-
-[PROMPT #19] - Viết kế hoạch triển khai theo Phase
----------------------------------------------------------------
-Hãy đề xuất Kế hoạch Triển khai (Implementation Roadmap) cho hệ thống,
-chia thành 3 Phase:
-- Phase 1 (MVP - 3 tháng): Các tính năng tối thiểu để go-live.
-- Phase 2 (Enhancement - 3 tháng tiếp theo): Tính năng nâng cao.
-- Phase 3 (Scale & Optimize - 6 tháng tiếp): Mở rộng và tối ưu.
-
-Với mỗi Phase, liệt kê: Mục tiêu, Tính năng bao gồm, Tiêu chí hoàn thành (DoD).
-Trình bày dạng bảng.
-
-
-[PROMPT #20] - Bổ sung ma trận phân tích rủi ro
----------------------------------------------------------------
-Tài liệu SRS hiện chưa có phần Phân tích Rủi ro. Hãy bổ sung thêm
-một bảng Risk Matrix với ít nhất 6 rủi ro, bao gồm:
-- Mã rủi ro (R-XX)
-- Mô tả rủi ro
-- Xác suất xảy ra (Cao/Trung bình/Thấp)
-- Mức độ ảnh hưởng (Cao/Trung bình/Thấp)
-- Mức độ rủi ro tổng hợp (Critical/High/Medium/Low)
-- Giải pháp giảm thiểu (Mitigation)
-
-Đây là rủi ro kỹ thuật, nghiệp vụ, và vận hành, không chỉ tập trung
-vào một loại duy nhất.
-
-
-══════════════════════════════════════════════════════════════
-GIAI ĐOẠN 8: HOÀN THIỆN VÀ KIỂM TRA CHẤT LƯỢNG
-══════════════════════════════════════════════════════════════
-
-[PROMPT #21] - Tổng hợp và format toàn bộ tài liệu SRS
----------------------------------------------------------------
-Bây giờ hãy tổng hợp tất cả các phần đã viết thành một tài liệu SRS
-hoàn chỉnh, đúng cấu trúc từ đầu đến cuối. Sắp xếp theo thứ tự:
-  Trang bìa → Mục lục → Phần 1 (Giới thiệu) → Phần 2 (Tổng quan)
-  → Phần 3 (Yêu cầu chức năng) → Phần 4 (Yêu cầu phi chức năng)
-  → Phần 5 (Kiến trúc hệ thống) → Phần 6 (Kế hoạch triển khai)
-  → Phụ lục (ERD, Use Case Diagram).
-
-Không thêm bất kỳ câu chú thích nào của AI. Chỉ xuất nội dung tài liệu.
-
-
-[PROMPT #22] - Rà soát tính nhất quán
----------------------------------------------------------------
-Hãy rà soát lại toàn bộ tài liệu SRS và kiểm tra tính nhất quán:
-1. Tên các Actor có khớp nhau giữa Use Case và User Stories không?
-2. Tên các bảng trong ERD có khớp với tên được đề cập trong phần
-   mô tả chức năng không?
-3. Có Use Case nào được đề cập nhưng không có User Story tương ứng không?
-4. Số thứ tự UC, NFR, R có bị trùng hoặc sai không?
-
-Liệt kê tất cả những điểm không nhất quán tìm thấy và đề xuất cách sửa.
-
-
-[PROMPT #23] - Bổ sung Glossary và câu hỏi mở
----------------------------------------------------------------
-Cuối cùng, hãy bổ sung vào phụ lục:
-1. Glossary (Bảng chú giải thuật ngữ): 15 thuật ngữ chuyên ngành
-   liên quan đến hệ thống karaoke và POS, kèm định nghĩa.
-2. Danh sách 5 câu hỏi mở (Open Issues) cần xác nhận thêm với
-   khách hàng trước khi bắt đầu phát triển.
-
-Format dạng bảng cho Glossary, dạng danh sách đánh số cho Open Issues.
-
-==============================================================
-  TỔNG KẾT: 23 PROMPTS | 8 GIAI ĐOẠN
-  Thể hiện kỹ năng: Iterative Prompting, Step-by-step decomposition,
-  Refinement & Correction, Domain-specific prompting.
-==============================================================
+--- PHẦN 5: THIẾT KẾ CHỨC NĂNG CHI TIẾT ---
+
+[Prompt 19]
+Mô tả chi tiết luồng nghiệp vụ (Business Flow) cho chức năng Đặt Phòng Online của khách hàng: từ khi chọn chi nhánh → chọn loại phòng → chọn ngày giờ → thanh toán đặt cọc → nhận xác nhận → check-in.
+
+[Prompt 20]
+Mô tả chi tiết luồng nghiệp vụ cho chức năng Thanh Toán tại quầy (POS Flow): Nhân viên check-in khách → mở phòng → khách gọi dịch vụ → nhân viên thêm order → tính tiền theo thời gian → xuất hóa đơn → thanh toán.
+
+[Prompt 21]
+Thiết kế chức năng Quản lý Phòng theo thời gian thực (Real-time Room Status). Phòng có các trạng thái: AVAILABLE, BOOKED, OCCUPIED, CLEANING, MAINTENANCE. Mô tả cách cập nhật trạng thái và hiển thị trên dashboard.
+
+[Prompt 22]
+Thiết kế chức năng Quản lý Giá (Pricing Management) cho Karaoke. Bao gồm: giá theo loại phòng, giá theo khung giờ (giờ cao điểm/thấp điểm), giá cuối tuần, giá áp dụng khuyến mãi/combo. Mô tả cách tính tiền tự động.
+
+[Prompt 23]
+Thiết kế chức năng Chương trình Khách hàng Thân thiết (Loyalty Program). Bao gồm: tích điểm theo chi tiêu, các hạng thành viên (Bronze/Silver/Gold/Diamond), quyền lợi từng hạng, đổi điểm lấy ưu đãi.
+
+[Prompt 24]
+Thiết kế chức năng Quản lý Nhân viên và Ca làm việc (Staff & Shift Management). Bao gồm: phân ca, chấm công, phân quyền theo vai trò, quản lý KPI theo doanh số.
+
+--- PHẦN 6: THIẾT KẾ GIAO DIỆN ---
+
+[Prompt 25]
+Mô tả thiết kế giao diện (UI/UX) cho màn hình Dashboard của Quản lý Chi nhánh. Hiển thị: tổng quan phòng đang sử dụng, doanh thu trong ngày, đơn đặt phòng sắp tới, thông báo quan trọng. Sử dụng màu chủ đạo phù hợp với thương hiệu Karaoke.
+
+[Prompt 26]
+Mô tả thiết kế giao diện cho màn hình Sơ đồ Phòng (Room Map) - dạng floor plan, hiển thị trạng thái từng phòng bằng màu sắc khác nhau, cho phép nhân viên click vào phòng để xem thông tin và thực hiện thao tác.
+
+[Prompt 27]
+Mô tả thiết kế giao diện cho ứng dụng Mobile của Khách hàng (Customer App). Bao gồm các màn hình: Trang chủ, Tìm kiếm & Đặt phòng, Lịch sử đặt phòng, Ví điểm thưởng, Thông tin tài khoản.
+
+[Prompt 28]
+Mô tả thiết kế giao diện cho màn hình POS (Point of Sale) dành cho nhân viên thu ngân. Bao gồm: danh sách order, thêm dịch vụ, tính tiền, chọn phương thức thanh toán, in hóa đơn.
+
+--- PHẦN 7: BẢO MẬT & HIỆU NĂNG ---
+
+[Prompt 29]
+Phân tích các rủi ro bảo mật (Security Risks) trong hệ thống Karaoke Booking & POS và đề xuất giải pháp phòng chống. Bao gồm: SQL Injection, XSS, CSRF, Man-in-the-middle, Data Breach, Unauthorized Access.
+
+[Prompt 30]
+Thiết kế chiến lược Backup & Recovery cho cơ sở dữ liệu hệ thống Karaoke. Bao gồm: tần suất backup, phương pháp backup (Full/Incremental/Differential), RTO và RPO mục tiêu, quy trình phục hồi.
+
+[Prompt 31]
+Đề xuất các giải pháp tối ưu hiệu năng (Performance Optimization) cho hệ thống khi có hàng nghìn người dùng đồng thời. Bao gồm: Caching Strategy (Redis), Database Query Optimization, CDN, Load Balancing, Connection Pooling.
+
+--- PHẦN 8: KIỂM THỬ ---
+
+[Prompt 32]
+Xây dựng Test Plan cho hệ thống Karaoke Booking & POS. Bao gồm: phạm vi kiểm thử, các loại kiểm thử (Unit Test, Integration Test, System Test, UAT), tiêu chí chấp nhận (Acceptance Criteria).
+
+[Prompt 33]
+Viết Test Cases chi tiết cho chức năng Đặt phòng Online. Bao gồm: test case thành công (happy path), test case thất bại (sad path), test case biên (boundary), test case bảo mật.
+
+[Prompt 34]
+Thiết kế Performance Testing Plan cho hệ thống. Bao gồm: Load Test (tải bình thường), Stress Test (tải cực đại), Spike Test (tải đột biến). Sử dụng công cụ JMeter hoặc k6.
+
+--- PHẦN 9: TRIỂN KHAI & VẬN HÀNH ---
+
+[Prompt 35]
+Thiết kế quy trình CI/CD (Continuous Integration/Continuous Deployment) cho hệ thống Karaoke. Pipeline bao gồm: Code → Build → Test → Deploy to Staging → UAT → Deploy to Production. Sử dụng GitLab CI hoặc GitHub Actions.
+
+[Prompt 36]
+Đề xuất chiến lược Monitoring & Logging cho hệ thống khi đưa vào vận hành thực tế. Bao gồm: Application Monitoring (APM), Log Management (ELK Stack), Alert System, Dashboard vận hành.
+
+[Prompt 37]
+Viết tài liệu Hướng dẫn Triển khai (Deployment Guide) cho hệ thống Karaoke Booking & POS. Bao gồm: yêu cầu hạ tầng, các bước cài đặt môi trường, cấu hình hệ thống, kiểm tra sau triển khai.
+
+--- PHẦN 10: TỔNG HỢP TÀI LIỆU ---
+
+[Prompt 38]
+Tổng hợp và hoàn thiện bản Đặc tả Yêu cầu Phần mềm (SRS) hoàn chỉnh cho hệ thống Hệ thống Quản lý Chuỗi Phòng hát Karaoke (Karaoke Booking & POS System). Đảm bảo tài liệu đầy đủ, nhất quán và theo chuẩn IEEE 830-1998.
+
+[Prompt 39]
+Review lại toàn bộ thiết kế hệ thống và chỉ ra các điểm còn thiếu sót hoặc cần cải thiện. Đề xuất các tính năng nâng cao có thể bổ sung trong các phiên bản tiếp theo (v2.0, v3.0).
+
+[Prompt 40]
+Ước tính thời gian và nguồn lực phát triển (Project Estimation) cho hệ thống Karaoke Booking & POS. Phân chia theo Sprint (Agile/Scrum), ước tính Story Points cho từng User Story, và lập kế hoạch release.
+
+================================================================
+TỔNG SỐ PROMPT: 40
+Người thực hiện: [Sinh viên - IT211 - PTIT CNTT1]
+Ngày: 02/07/2026
+================================================================
